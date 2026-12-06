@@ -11,12 +11,13 @@
         public class RoachCom:MonoBehaviour{
             public RoachCom(IntPtr ptr):base(ptr){}
             Animator animator;
-            System.Random random;
+            //System.Random random;
             int normalStand=0;
             public void Start(){
-                random=Zagara.zagaraCom.random;
+                //random=Zagara.zagaraCom.random;
                 animator=GetComponent<Animator>();
-                animator.SetFloat("AnimOffset",random.NextSingle());
+                //animator.SetFloat("AnimOffset",random.NextSingle());
+                animator.SetFloat("AnimOffset",ZagaraRandom.NextSingle());
                 AnimationEvent animEvent=new();
                 animEvent.functionName="PlayNextStand";
                 animEvent.time=1.99f;
@@ -27,7 +28,8 @@
                 normalStand++;
                 if(normalStand>15){
                     normalStand=0;
-                    PlayAnimation(animator,"Stand"+random.Next(1,3));
+                    //PlayAnimation(animator,"Stand"+random.Next(1,3));
+                    PlayAnimation(animator,"Stand"+ZagaraRandom.Next(1,3));
                 }
             }
         }
@@ -51,7 +53,7 @@
             roachBehav.RemoveModel<CreateSoundOnTowerPlaceModel>();
             roachBehav.RemoveModel<CreateSoundOnUpgradeModel>();
             roachBehav.Add(SelectedSoundModel.Clone());
-			roachBehav.Add(new TowerExpireModel("TowerExpireModel",20,9999,false,false));
+			roachBehav.Add(new TowerExpireModel("TowerExpireModel",20,9999,false,false,"",""));
             roachBehav.GetModel<DisplayModel>().display=roach.display;
             AttackModel roachAttack=roachBehav.GetModel<AttackModel>();
             roachAttack.range=roach.range;
@@ -74,7 +76,7 @@
             roachProjTravel.Speed=250;
             roachProjBehav.GetModel<DisplayModel>().display=roachProj.display;
 			roach.behaviors=roachBehav.ToArray();
-            SetSounds(roach,Name+"-Clip",false,true,false,true);
+            SetSounds(roach,Name+"-Clip",false,true,false,true,false);
             LocManager.textTable.Add(Name,"Roach");
 			return roach;
         }

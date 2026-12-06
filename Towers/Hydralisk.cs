@@ -11,12 +11,13 @@
         public class HydraCom:MonoBehaviour{
             public HydraCom(IntPtr ptr):base(ptr){}
             Animator animator;
-            System.Random random;
+            //System.Random random;
             int normalStand;
             public void Start(){
-                random=Zagara.zagaraCom.random;
+                //random=Zagara.zagaraCom.random;
                 animator=GetComponent<Animator>();
-                animator.SetFloat("AnimOffset",random.NextSingle());
+                //animator.SetFloat("AnimOffset",random.NextSingle());
+                animator.SetFloat("AnimOffset",ZagaraRandom.NextSingle());
                 AnimationEvent animEvent=new();
                 animEvent.functionName="PlayNextStand";
                 animEvent.time=2.67f;
@@ -27,11 +28,13 @@
                 normalStand+=1;
                 if(normalStand>6){
                     normalStand=0;
-                    PlayAnimation(animator,"Stand"+random.Next(2,6));
+                    //PlayAnimation(animator,"Stand"+random.Next(2,6));
+                    PlayAnimation(animator,"Stand"+ZagaraRandom.Next(2,6));
                 }
             }
             public void PlayAttack(){
-                PlayAnimation(animator,"Attack"+random.Next(1,3));
+                //PlayAnimation(animator,"Attack"+random.Next(1,3));
+                PlayAnimation(animator,"Attack"+ZagaraRandom.Next(1,3));
             }
         }
         public override TowerModel[]GenerateTowerModels(){
@@ -56,7 +59,7 @@
             hydraliskBehav.RemoveModel<CreateSoundOnUpgradeModel>();
             hydraliskBehav.RemoveModel<CreateEffectOnUpgradeModel>();
             hydraliskBehav.Add(SelectedSoundModel.Clone());
-			hydraliskBehav.Add(new TowerExpireModel("TowerExpireModel",20,9999,false,false));
+			hydraliskBehav.Add(new TowerExpireModel("TowerExpireModel",20,9999,false,false,"",""));
             hydraliskBehav.GetModel<DisplayModel>().display=hydralisk.display;
             AttackModel hydraliskAttack=hydraliskBehav.GetModel<AttackModel>();
             hydraliskAttack.range=hydralisk.range;
@@ -78,7 +81,7 @@
             hydraliskProjTravel.Speed=350;
             hydraliskProjBehav.GetModel<DisplayModel>().display=hydraliskProj.display;
             hydralisk.behaviors=hydraliskBehav.ToArray();
-            SetSounds(hydralisk,Name+"-Clip",false,true,false,true);
+            SetSounds(hydralisk,Name+"-Clip",false,true,false,true,false);
 			return hydralisk;
         }
         public TowerModel HunterKiller(){

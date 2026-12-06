@@ -7,9 +7,11 @@
 		public override bool Hero=>true;
 		public override int Order=>2;
         public override Dictionary<string,Il2CppSystem.Type>Components=>new(){{Name+"-Prefab",Il2CppType.Of<ZagaraCom>()},
-            {Name+"-BanelingRollPrefab",Il2CppType.Of<ZagaraBaneUltraCom>()},{Name+"-BanelingWalkPrefab",Il2CppType.Of<ZagaraBaneUltraCom>()},
-            {Name+"-ZerglingPrefab",Il2CppType.Of<ZagaraZerglingCom>()},{Name+"-UltraliskPrefab",Il2CppType.Of<ZagaraBaneUltraCom>()}};
-        public static ZagaraCom zagaraCom; //this will 100% break if you use that infinite heroes thing but idgaf, performance is better
+            {Name+"-BanelingRollPrefab",Il2CppType.Of<ZagaraBaneUltraCom>()},{Name+"-BanelingWalkPrefab",
+            Il2CppType.Of<ZagaraBaneUltraCom>()},{Name+"-ZerglingPrefab",Il2CppType.Of<ZagaraZerglingCom>()},{Name+"-UltraliskPrefab",
+            Il2CppType.Of<ZagaraBaneUltraCom>()}};
+        //public static ZagaraCom zagaraCom; //this will 100% break if you use that infinite heroes thing but idgaf, performance is better
+        public static System.Random ZagaraRandom=new();
         [RegisterTypeInIl2Cpp]
         public class ZagaraCom:MonoBehaviour{
             public ZagaraCom(IntPtr ptr):base(ptr){}
@@ -19,9 +21,10 @@
             public int dropPods=0;
             int normalStand;
             public void Start(){
-                zagaraCom=this;
+                //zagaraCom=this;
                 animator=GetComponent<Animator>();
-                animator.SetFloat("AnimOffset",zagaraCom.random.NextSingle());
+                //animator.SetFloat("AnimOffset",zagaraCom.random.NextSingle());
+                animator.SetFloat("AnimOffset",ZagaraRandom.NextSingle());
                 AnimationEvent animEvent=new();
                 animEvent.functionName="PlayNextStand";
                 animEvent.time=1.99f;
@@ -48,7 +51,8 @@
             public ZagaraBaneUltraCom(IntPtr ptr):base(ptr){}
             public void Start(){
                 Animator anim=GetComponent<Animator>();
-                anim.SetFloat("AnimOffset",zagaraCom.random.NextSingle());
+                //anim.SetFloat("AnimOffset",zagaraCom.random.NextSingle());
+                anim.SetFloat("AnimOffset",ZagaraRandom.NextSingle());
                 PlayAnimation(anim,"Move",0);
             }
         }
@@ -59,7 +63,8 @@
             int normalStand;
             public void Start(){
                 animator=GetComponent<Animator>();
-                animator.SetFloat("AnimOffset",zagaraCom.random.NextSingle());
+                //animator.SetFloat("AnimOffset",zagaraCom.random.NextSingle());
+                animator.SetFloat("AnimOffset",ZagaraRandom.NextSingle());
                 AnimationEvent animEvent=new();
                 animEvent.functionName="PlayNextWalk";
                 animEvent.time=1.99f;
@@ -70,7 +75,8 @@
                 normalStand+=1;
                 if(normalStand>6){
                     normalStand=0;
-                    PlayAnimation(animator,"Walk"+zagaraCom.random.Next(1,3));
+                    //PlayAnimation(animator,"Walk"+zagaraCom.random.Next(1,3));
+                    PlayAnimation(animator,"Walk"+ZagaraRandom.Next(1,3));
                 }
             }
         }
@@ -103,16 +109,19 @@
 			List<UpgradeModel>upgradeList=new(){new(Name+" Level 1",0,205,new(),0,1,0,"",Name+" Level 1")};
 			for(int i=1;i<21;i++){
 				if(i>9){
-					upgradeList.Add(new(Name+" Level "+i,0,(int)System.Math.Round(upgradeList.Last().xpCost*1.05),new(),0,i-1,0,"",Name+" Level "+i));
+					upgradeList.Add(new(Name+" Level "+i,0,(int)System.Math.Round(upgradeList.Last().xpCost*1.05),new(),0,i-1,0,"",
+                        Name+" Level "+i));
 				}else{
-					upgradeList.Add(new(Name+" Level "+i,0,(int)System.Math.Round(upgradeList.Last().xpCost*1.35),new(),0,i-1,0,"",Name+" Level "+i));
+					upgradeList.Add(new(Name+" Level "+i,0,(int)System.Math.Round(upgradeList.Last().xpCost*1.35),new(),0,i-1,0,"",
+                        Name+" Level "+i));
 				}
 			}
 			return upgradeList.ToArray();
 		}
 		public override HeroDetailsModel GenerateHeroDetails(){
             LocManager.textTable.Add(Name,Name);
-			LocManager.textTable.Add(Name+" Description","Current commander and leader of the Zerg, stand in her way and feel the fury of the Swarm");
+			LocManager.textTable.Add(Name+" Description",
+                "Current commander and leader of the Zerg, stand in her way and feel the fury of the Swarm");
             LocManager.textTable.Add(Name+" Short Description","Overqueen");
 			LocManager.textTable.Add(Name+" Level 1 Description","Hits bloons with razer sharp talons");
 			LocManager.textTable.Add(Name+" Level 2 Description","Talons reach slightly further");
@@ -126,14 +135,18 @@
 			LocManager.textTable.Add(Name+" Level 10 Description","Shoots 3 spines in a arc dealing more damage");
 			LocManager.textTable.Add(Name+" Level 11 Description","Decreases the cooldown on Banelings");
 			LocManager.textTable.Add(Name+" Level 12 Description","Banelings now roll, increasing their speed and spawns 2 more");
-			LocManager.textTable.Add(Name+" Level 13 Description","Mass Frenzy: Enrages all Zerg on the map, increasing their attack rate and damage");
+			LocManager.textTable.Add(Name+" Level 13 Description",
+                "Mass Frenzy: Enrages all Zerg on the map, increasing their attack rate and damage");
 			LocManager.textTable.Add(Name+" Level 14 Description","Attack range increased, reaching even further targets");
-			LocManager.textTable.Add(Name+" Level 15 Description","Banelings deal more damage to their main target in addition to spawning 2 more");
+			LocManager.textTable.Add(Name+" Level 15 Description",
+                "Banelings deal more damage to their main target in addition to spawning 2 more");
 			LocManager.textTable.Add(Name+" Level 16 Description","Spines do even more damage and travel further");
 			LocManager.textTable.Add(Name+" Level 17 Description","Spawn Hunter Killers: Spawns in 3 temporary upgraded Hydralisks");
 			LocManager.textTable.Add(Name+" Level 18 Description","Mass Frenzy lasts longer and increases pierce");
-			LocManager.textTable.Add(Name+" Level 19 Description","Spawn Hunter Killers spawns three more and decreases all ability cooldowns");
-			LocManager.textTable.Add(Name+" Level 20 Description","Summon Drop Pods: Summons Drop Pods all around the map, dealing damage and spawning random Zerg");
+			LocManager.textTable.Add(Name+" Level 19 Description","Spawn Hunter Killers spawns three more and decreases all ability"+
+                " cooldowns");
+			LocManager.textTable.Add(Name+" Level 20 Description",
+                "Summon Drop Pods: Summons Drop Pods all around the map, dealing damage and spawning random Zerg");
             //8 zerglings, 4 hydralisks, 4 roaches, 1 ultralisk
             List<BuffIndicatorModel>buffs=gameModel.buffIndicatorModels.ToList();
             BuffIndicatorModel buff=new BuffIndicatorModel(BuffName,BuffName,BuffName,false,0,false);
@@ -194,7 +207,8 @@
             zagaraAttack.name="Talons";
             zagaraAttack.range=zagara.range;
             WeaponModel zagaraWeapon=zagaraAttack.weapons[0];
-            zagaraWeapon.name="Talons";
+            zagaraWeapon.modelName="Talons";
+            //zagaraWeapon.name="Talons";
             zagaraWeapon.rate=1.25f;
             zagaraWeapon.behaviors=null;
             ProjectileModel zagaraProj=zagaraWeapon.projectile;
@@ -213,7 +227,7 @@
             zagaraProjDamage.CapDamage(zagaraProjDamage.damage+2);
             zagaraBehav.Add(zagaraAttack);
 			zagara.behaviors=zagaraBehav.ToArray();
-            SetSounds(zagara,Name+"-",true,true,true,false);
+            SetSounds(zagara,Name+"-",true,true,true,false,false);
 			return zagara;
         }
 		public TowerModel Level2(){
@@ -275,7 +289,8 @@
             zagaraAttack.name="Spines";
             WeaponModel zagaraWeapon=zagaraAttack.weapons[0];
             zagaraWeapon.Rate=1;
-            zagaraWeapon.name="Spines";
+            //zagaraWeapon.name="Spines";
+            zagaraWeapon.modelName="Spines";
             ProjectileModel zagaraProj=zagaraWeapon.projectile;
             zagaraProj.pierce=4;
             zagaraProj.CapPierce(zagaraProj.pierce+3);
@@ -321,21 +336,23 @@
 			appliedUpgrades.Add(Name+" Level 7");
             zagara.appliedUpgrades=appliedUpgrades.ToArray();
             AbilityModel banelings=BlankAbilityModel.Clone<AbilityModel>();
-            banelings.name="Banelings";
-            banelings.displayName=banelings.name;
+            banelings.modelName="Banelings";
+            banelings.displayName=banelings.modelName;
             banelings.addedViaUpgrade=appliedUpgrades.Last();
             banelings.Cooldown=30;
             banelings.startOffCooldown=true;
             banelings.icon=new("Ui["+Name+"-BanelingsIcon]");
             List<Model>banelingsBehav=banelings.behaviors.ToList();
-            banelingsBehav.Add(new CreateSoundOnAbilityModel("BanelingsSound",null,new("Banelings1",new(Name+"-Banelings1")),new("Banelings2",new(Name+"-Banelings2"))));
+            banelingsBehav.Add(new CreateSoundOnAbilityModel("BanelingsSound",null,new("Banelings1",new(Name+"-Banelings1")),
+                new("Banelings2",new(Name+"-Banelings2"))));
             AttackModel banelingsAttack=gameModel.GetTowerFromId("BombShooter").behaviors.GetModel<AttackModel>().Clone<AttackModel>();
             banelingsAttack.range=zagara.range+10;
             banelingsAttack.name="Banelings";
             List<Model>banelingsAttackBehav=banelingsAttack.behaviors.ToList();
             banelingsAttack.behaviors=banelingsAttackBehav.ToArray();
             WeaponModel banelingsWeapon=banelingsAttack.weapons[0];
-            banelingsWeapon.name="Banelings";
+            banelingsWeapon.modelName="Banelines";
+            //banelingsWeapon.name="Banelings";
             banelingsWeapon.Rate=0.1f;
             ProjectileModel banelingsProj=banelingsWeapon.projectile;
             banelingsProj.name="Banelings";
@@ -343,7 +360,8 @@
             List<Model>banelingsProjBehav=banelingsProj.behaviors.ToList();
             banelingsProjBehav.RemoveModel<CreateEffectOnContactModel>();
             banelingsProjBehav.GetModel<DisplayModel>().display=banelingsProj.display;
-            CreateSoundOnProjectileCollisionModel banelingsProjSoundOnCol=banelingsProjBehav.GetModel<CreateSoundOnProjectileCollisionModel>();
+            CreateSoundOnProjectileCollisionModel banelingsProjSoundOnCol=banelingsProjBehav.
+                GetModel<CreateSoundOnProjectileCollisionModel>();
             banelingsProjSoundOnCol.sound1=new("BanelingExplosion1",new(Name+"-BanelingExplosionLowVol1"));
             banelingsProjSoundOnCol.sound2=new("BanelingExplosion2",new(Name+"-BanelingExplosionLowVol2"));
             banelingsProjSoundOnCol.sound3=new("BanelingExplosion3",new(Name+"-BanelingExplosionLowVol3"));
@@ -353,7 +371,8 @@
             banelingsTravel.Speed=50;
             banelingsTravel.Lifespan=1.5f;
             banelingsProj.behaviors=banelingsProjBehav.ToArray();
-            ActivateAttackModel banelingsActivateAttack=new("Banelings",0.101f,true,new[]{banelingsAttack},true,true,false,false,false,false);
+            ActivateAttackModel banelingsActivateAttack=new("Banelings",0.101f,true,new[]{banelingsAttack},true,true,false,false,false,
+                false);
             banelingsBehav.Add(banelingsActivateAttack);
             banelings.behaviors=banelingsBehav.ToArray();
             List<Model>zagaraBehav=zagara.behaviors.ToList();
@@ -430,7 +449,8 @@
 			List<string>appliedUpgrades=zagara.appliedUpgrades.ToList();
 			appliedUpgrades.Add(Name+" Level 12");
 			zagara.appliedUpgrades=appliedUpgrades.ToArray();
-            ActivateAttackModel banelingsActivateAttack=zagara.behaviors.GetModel<AbilityModel>().behaviors.GetModel<ActivateAttackModel>();
+            ActivateAttackModel banelingsActivateAttack=zagara.behaviors.GetModel<AbilityModel>().behaviors.
+                GetModel<ActivateAttackModel>();
             banelingsActivateAttack.Lifespan=0.301f;
             WeaponModel banelingsWeapon=banelingsActivateAttack.attacks[0].weapons[0];
             ProjectileModel banelingsProj=banelingsWeapon.projectile;
@@ -450,19 +470,19 @@
 			appliedUpgrades.Add(Name+" Level 13");
 			zagara.appliedUpgrades=appliedUpgrades.ToArray();
             AbilityModel massFrenzy=BlankAbilityModel.Clone<AbilityModel>();
-            massFrenzy.name="MassFrenzy";
-            massFrenzy.displayName="Mass Frenzy";
-            massFrenzy.displayName=massFrenzy.name;
+            massFrenzy.modelName="Mass Frenzy";
+            massFrenzy.displayName=massFrenzy.modelName;
             massFrenzy.addedViaUpgrade=appliedUpgrades.Last();
             massFrenzy.Cooldown=40;
             massFrenzy.startOffCooldown=true;
             massFrenzy.icon=new("Ui["+Name+"-MassFrenzyIcon]");
             List<Model>massFrenzyBehav=massFrenzy.behaviors.ToList();
-            massFrenzyBehav.Add(new CreateSoundOnAbilityModel("MassFrenzySound",null,new("MassFrenzy1",new(Name+"-MassFrenzy1")),new("MassFrenzy2",new(Name+"-MassFrenzy2"))));
-            massFrenzyBehav.Add(new ActivateRateSupportZoneModel(BuffName,BuffName,true,0.75f,999999,999999,false,10,
+            massFrenzyBehav.Add(new CreateSoundOnAbilityModel("MassFrenzySound",null,new("MassFrenzy1",new(Name+"-MassFrenzy1")),
+                new("MassFrenzy2",new(Name+"-MassFrenzy2"))));
+            massFrenzyBehav.Add(new ActivateRateSupportZoneModel(BuffName,BuffName,true,0.75f,999999,999999,false,10,false,
                 new("DisplayModel",new("Zagara-MassFrenzyEffectPrefab"),0,DisplayCategory.Buff),BuffName,BuffName,null,false));
-            massFrenzyBehav.Add(new ActivateTowerDamageSupportZoneModel(Name+"-DamageMassFrenzy",Name+"-DamageMassFrenzy",true,4,999999,999999,true,10,
-                null,null,null,0,false,false,null));
+            massFrenzyBehav.Add(new ActivateTowerDamageSupportZoneModel(Name+"-DamageMassFrenzy",Name+"-DamageMassFrenzy",true,4,999999,
+                999999,true,10,null,null,null,0,false,false,null));
             massFrenzy.behaviors=massFrenzyBehav.ToArray();
             List<Model>zagaraBehav=zagara.behaviors.ToList();
             zagaraBehav.Add(massFrenzy);
@@ -481,7 +501,7 @@
             zagara.range+=15;
             Il2CppReferenceArray<Model>zagaraBehav=zagara.behaviors;
             zagaraBehav.GetModel<AttackModel>().range=zagara.range;
-            zagaraBehav.GetModel<AbilityModel>("Banelings").behaviors.GetModel<ActivateAttackModel>().attacks[0].range=zagara.range+10;
+            zagaraBehav.GetAbility("Banelings").behaviors.GetModel<ActivateAttackModel>().attacks[0].range=zagara.range+10;
 			return zagara;
 		}
 		public TowerModel Level15(){
@@ -493,11 +513,13 @@
 			List<string>appliedUpgrades=zagara.appliedUpgrades.ToList();
 			appliedUpgrades.Add(Name+" Level 15");
 			zagara.appliedUpgrades=appliedUpgrades.ToArray();
-            ActivateAttackModel banelingsActivateAttack=zagara.behaviors.GetModel<AbilityModel>("Banelings").behaviors.GetModel<ActivateAttackModel>();
+            ActivateAttackModel banelingsActivateAttack=zagara.behaviors.GetModel<AbilityModel>("Banelings").behaviors.
+                GetModel<ActivateAttackModel>();
             banelingsActivateAttack.lifespan=0.501f;
             ProjectileModel banelingsProj=banelingsActivateAttack.attacks[0].weapons[0].projectile;
             List<Model>banelingsProjBehav=banelingsProj.behaviors.ToList();
-            banelingsProjBehav.Add(new DamageModel("BanelingDamage",20,999999,true,false,false,BloonProperties.Purple,BloonProperties.Purple,false,false));
+            banelingsProjBehav.Add(new DamageModel("BanelingDamage",20,999999,true,false,false,BloonProperties.Purple,
+                BloonProperties.Purple,false,false));
             banelingsProj.behaviors=banelingsProjBehav.ToArray();
 			return zagara;
 		}
@@ -527,7 +549,7 @@
 			appliedUpgrades.Add(Name+" Level 17");
 			zagara.appliedUpgrades=appliedUpgrades.ToArray();
             AbilityModel hunterKillers=BlankAbilityModel.Clone<AbilityModel>();
-            hunterKillers.name="HunterKillers";
+            hunterKillers.modelName="HunterKillers";
             hunterKillers.addedViaUpgrade=zagara.appliedUpgrades.Last();
             hunterKillers.displayName="Spawn Hunter Killers";
             hunterKillers.icon=new("Ui["+Name+"-HunterKillersIcon]");
@@ -539,10 +561,12 @@
             AttackModel hunterKillersAttack=CreateTowerAttackModel.Clone<AttackModel>();
             hunterKillersAttack.name="HunterKillers";
             hunterKillersAttack.range=40;
-            hunterKillersAttack.targetProvider=new RandomPositionModel("HunterKillersRandom",20,60,7,false,7,true,false,"Land",true,false,20,"Hero");
+            hunterKillersAttack.targetProvider=new RandomPositionModel("HunterKillersRandom",20,60,7,false,7,true,false,"Land",true,false,
+                20,"Hero");
             hunterKillersAttack.behaviors[0]=hunterKillersAttack.targetProvider;
             WeaponModel hunterKillersWeapon=hunterKillersAttack.weapons[0];
-            hunterKillersWeapon.name="HunterKillers";
+            //hunterKillersWeapon.name="HunterKillers";
+            hunterKillersWeapon.modelName="HunterKillers";
             hunterKillersWeapon.Rate=0.1f;
             ProjectileModel hunterKillersProj=hunterKillersWeapon.projectile;
             hunterKillersProj.name="HunterKillers";
@@ -554,7 +578,8 @@
             hunterKillersProjDisplay.positionOffset=new(0,0,0);
             hunterKillersProjDisplay.delayedReveal=0;
             hunterKillersProjBehav.GetModel<CreateTowerModel>().tower=TowerTypes[Name+"Hydralisk"].TowerModels[1];
-            hunterKillersBehav.Add(new ActivateAttackModel("HunterKillers",0.201f,true,new[]{hunterKillersAttack},false,false,false,false,false,false));
+            hunterKillersBehav.Add(new ActivateAttackModel("HunterKillers",0.201f,true,new[]{hunterKillersAttack},false,false,false,false,
+                false,false));
             hunterKillers.behaviors=hunterKillersBehav.ToArray();
             List<Model>zagaraBehav=zagara.behaviors.ToList();
             zagaraBehav.Add(hunterKillers);
@@ -570,9 +595,10 @@
             List<string>appliedUpgrades=zagara.appliedUpgrades.ToList();
 			appliedUpgrades.Add(Name+" Level 18");
 			zagara.appliedUpgrades=appliedUpgrades.ToArray();
-            AbilityModel massFrenzy=zagara.behaviors.GetModel<AbilityModel>("MassFrenzy");
+            AbilityModel massFrenzy=zagara.behaviors.GetAbility("Mass Frenzy");
             List<Model>massFrenzyBehav=massFrenzy.behaviors.ToList();
-            massFrenzyBehav.Add(new ActivatePierceSupportZoneModel(Name+"-PierceMassFrenzy",Name+"-PierceMassFrenzy",true,10,999999,999999,true,15,null,null,null,null,false));
+            massFrenzyBehav.Add(new ActivatePierceSupportZoneModel(Name+"-PierceMassFrenzy",Name+"-PierceMassFrenzy",true,10,999999,999999,
+                true,15,null,null,null,null,false));
             massFrenzyBehav.GetModel<ActivateRateSupportZoneModel>().lifespan+=5;
             massFrenzyBehav.GetModel<ActivateTowerDamageSupportZoneModel>().lifespan+=5;
             massFrenzy.behaviors=massFrenzyBehav.ToArray();
@@ -605,31 +631,36 @@
 			appliedUpgrades.Add(Name+" Level 20");
 			zagara.appliedUpgrades=appliedUpgrades.ToArray();
             AbilityModel dropPods=BlankAbilityModel.Clone<AbilityModel>();
-            dropPods.name="DropPods";
-            dropPods.cooldown=1;//50;
+            dropPods.modelName="DropPods";
+            dropPods.cooldown=50;
             dropPods.displayName="Summon Drop Pods";
             dropPods.icon=new("Ui["+Name+"-DropPodsIcon]");
             dropPods.canActivateBetweenRounds=false;
             dropPods.maxActivationsPerRound=1;
             List<Model>dropPodsBehav=dropPods.behaviors.ToList();
-            dropPodsBehav.Add(new CreateSoundOnAbilityModel("DropPodsSound",null,new("DropPods1",new(Name+"-DropPods1")),new("DropPods2",new(Name+"-DropPods2"))));
+            dropPodsBehav.Add(new CreateSoundOnAbilityModel("DropPodsSound",null,new("DropPods1",new(Name+"-DropPods1")),new("DropPods2",
+                new(Name+"-DropPods2"))));
             AttackModel dropPodsAttack=CreateTowerAttackModel.Clone<AttackModel>();
             dropPodsAttack.range=999999;
             dropPodsAttack.name="DropPods";
             dropPodsAttack.addsToSharedGrid=false;
-            dropPodsAttack.targetProvider=new RandomPositionModel("DropPodsRandom",15,150,7,false,7,true,false,"Land",true,false,20,"Hero");
+            dropPodsAttack.targetProvider=new RandomPositionModel("DropPodsRandom",15,150,7,false,7,true,false,"Land",true,false,20,
+                "Hero");
             dropPodsAttack.behaviors[0]=dropPodsAttack.targetProvider;
             WeaponModel dropPodsWeapon=dropPodsAttack.weapons[0];
-            dropPodsWeapon.name="DropPods";
+            dropPodsWeapon.modelName="DropPods";
+            //dropPodsWeapon.name="DropPods";
             dropPodsWeapon.Rate=0.31f;
-            dropPodsWeapon.behaviors=new[]{(new CreateSoundOnProjectileCreatedModel("DropPods",new("Fall1",new("Zagara-DropPodFall1")),new("Fall2",new("Zagara-DropPodFall2")),
-                new("Fall3",new("Zagara-DropPodFall3")),new("Fall1",new("Zagara-DropPodFall1")),new("Fall2",new("Zagara-DropPodFall2")),null,null,null,null,null,"","",""))};
+            dropPodsWeapon.behaviors=new[]{(new CreateSoundOnProjectileCreatedModel("DropPods",new("Fall1",new("Zagara-DropPodFall1")),
+                new("Fall2",new("Zagara-DropPodFall2")),new("Fall3",new("Zagara-DropPodFall3")),new("Fall1",new("Zagara-DropPodFall1")),
+                new("Fall2",new("Zagara-DropPodFall2")),null,null,null,null,null,"","",""))};
             ProjectileModel dropPodsProj=dropPodsWeapon.projectile;
             dropPodsProj.name="DropPod";
             dropPodsProj.display=new(Name+"-DropPodFallPrefab");
             List<Model>dropPodsProjBehav=dropPodsProj.behaviors.ToList();
-            dropPodsProjBehav.Add(new CreateSoundOnProjectileExpireModel("DropPods",new("Explode1",new("Zagara-DropPodExplode1")),new("Explode2",new("Zagara-DropPodExplode2")),
-                new("Explode3",new("Zagara-DropPodExplode3")),new("Explode1",new("Zagara-DropPodExplode1")),new("Explode2",new("Zagara-DropPodExplode2")),0));
+            dropPodsProjBehav.Add(new CreateSoundOnProjectileExpireModel("DropPods",new("Explode1",new("Zagara-DropPodExplode1")),
+                new("Explode2",new("Zagara-DropPodExplode2")),new("Explode3",new("Zagara-DropPodExplode3")),new("Explode1",
+                new("Zagara-DropPodExplode1")),new("Explode2",new("Zagara-DropPodExplode2")),0));
             DisplayModel dropPodsProjDisplay=dropPodsProjBehav.GetModel<DisplayModel>();
             dropPodsProjDisplay.delayedReveal=0;
             dropPodsProjDisplay.display=dropPodsProj.display;
@@ -645,30 +676,40 @@
 			return zagara;
 		}
         public override void Attack(Weapon weapon){
+            ZagaraCom com=weapon.attack.tower.Node.graphic.GetComponent<ZagaraCom>();
             switch(weapon.weaponModel.name){
                 case"WeaponModel_Talons":
-                    PlayAnimation(zagaraCom.animator,"MeleeAttack");
+                    PlayAnimation(com.animator,"MeleeAttack");
+                    //PlayAnimation(zagaraCom.animator,"MeleeAttack");
                     break;
                 case"WeaponModel_Spines":
-                    PlayAnimation(zagaraCom.animator,"RangedAttack");
+                    ////PlayAnimation(zagaraCom.animator,"RangedAttack");
+                    PlayAnimation(com.animator,"RangedAttack");
                     break;
                 case"WeaponModel_DropPods":
-                    zagaraCom.dropPods+=1;
+                    //zagaraCom.dropPods+=1;
+                    com.dropPods+=1;
                     break;
             }
         }
         public override bool Ability(string name,Tower tower){
-            if(!zagaraCom.stateName.Contains("Ability")){
+            ZagaraCom com=tower.Node.graphic.GetComponent<ZagaraCom>();
+            //if(!zagaraCom.stateName.Contains("Ability")){
+            if(!com.stateName.Contains("Ability")){
                 switch(name){
                     case"AbilityModel_Banelings":
-                        PlayAnimation(zagaraCom.animator,"Ability2");
+                        //PlayAnimation(zagaraCom.animator,"Ability2");
+                        PlayAnimation(com.animator,"Ability2");
                         return true;
                     case"AbilityModel_MassFrenzy":
-                        PlayAnimation(zagaraCom.animator,"Ability1");
+                        //PlayAnimation(zagaraCom.animator,"Ability1");
+                        PlayAnimation(com.animator,"Ability1");
                         return true;
                     case"AbilityModel_DropPods":
-                        zagaraCom.dropPods=0;
-                        PlayAnimation(zagaraCom.animator,"AbilityStart");
+                        //zagaraCom.dropPods=0;
+                        //PlayAnimation(zagaraCom.animator,"AbilityStart");
+                        com.dropPods=0;
+                        PlayAnimation(com.animator,"AbilityStart");
                         return true;
                     case"AbilityModel_HunterKillers":
                         return true;
@@ -679,7 +720,9 @@
             return true;
         }
         public override bool AttackTargetFilter(Attack attack){
-            if(zagaraCom.stateName.Contains("Ability")||zagaraCom.dropPods>0){
+            //if(zagaraCom.stateName.Contains("Ability")||zagaraCom.dropPods>0){
+            ZagaraCom com=attack.tower.Node.graphic.GetComponent<ZagaraCom>();
+            if(com.stateName.Contains("Ability")||com.dropPods>0){
                 return false;
             }
             return true;
@@ -721,7 +764,8 @@
                             clip=__instance.createSoundOnProjectileCreatedModel.sound5.assetId;
                             break;
                     }
-                    __instance.Sim.audioLimiterManager.PlaySound(clip,false,false,"__22",0.1f,"DropPodsExplode","DropPodsExplode",25,25,-1,0);
+                    __instance.Sim.audioLimiterManager.PlaySound(clip,false,false,"__22",0.1f,"DropPodsExplode","DropPodsExplode",25,25,-1,
+                        0);
                     return false;
                 }
                 return true;
@@ -731,7 +775,8 @@
         public class CreateSoundOnProjectileExpirePlayProjectileSound{
             public static bool Prefix(ref CreateSoundOnProjectileExpire __instance){
                 if(__instance.projectile.projectileModel.name.Contains("DropPod")){
-                    __instance.Sim.audioLimiterManager.PlaySound(__instance.sounds[__instance.Sim.syncedRandom.Next(0,5)],false,false,"__22",1f,"DropPodsFall","DropPodsFall",25,25,-1,0);
+                    __instance.Sim.audioLimiterManager.PlaySound(__instance.sounds[__instance.Sim.syncedRandom.Next(0,5)],false,false,
+                        "__22",1f,"DropPodsFall","DropPodsFall",25,25,-1,0);
                     return false;
                 }
                 return true;

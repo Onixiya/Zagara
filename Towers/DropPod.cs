@@ -16,7 +16,8 @@
             public Unit UnitSpawned;
             public Tower tower;
             public void Start(){
-                UnitSpawned=(Unit)zagaraCom.random.Next(0,4);
+                //UnitSpawned=(Unit)zagaraCom.random.Next(0,4);
+                UnitSpawned=(Unit)ZagaraRandom.Next(0,4);
             }
             public Dictionary<Unit,int>Units=new(){{Unit.Zergling,1},{Unit.Hydralisk,4},{Unit.Roach,4},{Unit.Ultralisk,8}};
             public enum Unit{
@@ -44,7 +45,7 @@
             dropPod.ignoreTowerForSelection=true;
             List<Model>dropPodBehav=dropPod.behaviors.ToList();
             dropPodBehav.RemoveModel<AttackModel>();
-            dropPodBehav.Add(new TowerExpireModel("DropPod",8,999999,false,false));
+            dropPodBehav.Add(new TowerExpireModel("DropPod",8,999999,false,false,"",""));
             dropPodBehav.RemoveModel<CreateSoundOnUpgradeModel>();
             dropPodBehav.RemoveModel<CreateEffectOnUpgradeModel>();
             dropPodBehav.RemoveModel<CreateSoundOnTowerPlaceModel>();
@@ -54,7 +55,7 @@
             dropPodHydra.targetProvider=new RandomPositionModel("DropPodRandom",5,35,7,false,7,true,false,"Land",true,false,0,"Hero");
             dropPodHydra.behaviors[0]=dropPodHydra.targetProvider;
             WeaponModel dropPodHydraWeapon=dropPodHydra.weapons[0];
-            dropPodHydraWeapon.name="Hydralisk";
+            dropPodHydraWeapon.modelName="Hydralisk";
             dropPodHydraWeapon.Rate=0.01f;
             ProjectileModel dropPodHydraProj=dropPodHydraWeapon.projectile;
             dropPodHydraProj.name="Hydralisk";
@@ -64,7 +65,7 @@
             AttackModel dropPodRoach=dropPodHydra.Clone<AttackModel>();
             dropPodRoach.name="Roach";
             WeaponModel dropPodRoachWeapon=dropPodRoach.weapons[0];
-            dropPodRoachWeapon.name="Roach";
+            dropPodRoachWeapon.modelName="Roach";
             ProjectileModel dropPodRoachProj=dropPodRoachWeapon.projectile;
             dropPodRoachProj.name="Roach";
             Il2CppReferenceArray<Model>dropPodRoachProjBehav=dropPodRoachProj.behaviors;
@@ -78,7 +79,7 @@
             dropPodZergling.range=dropPod.range;
             WeaponModel dropPodZerglingWeapon=dropPodZergling.weapons[0];
             dropPodZerglingWeapon.rate=0.001f;
-            dropPodZerglingWeapon.name="Zergling";
+            dropPodZerglingWeapon.modelName="Zergling";
             NecromancerEmissionModel dropPodZerglingEmission=dropPodZerglingWeapon.emission.Cast<NecromancerEmissionModel>();
             dropPodZerglingEmission.maxPiercePerBloon=5;
             dropPodZerglingEmission.maxRbeSpawnedPerSecond=1;
@@ -101,7 +102,7 @@
             dropPodUltralisk.range=dropPod.range;
             WeaponModel dropPodUltraliskWeapon=dropPodUltralisk.weapons[0];
             dropPodUltraliskWeapon.rate=0.001f;
-            dropPodUltraliskWeapon.name="Ultralisk";
+            dropPodUltraliskWeapon.modelName="Ultralisk";
             NecromancerEmissionModel dropPodUltraliskEmission=dropPodUltraliskWeapon.emission.Cast<NecromancerEmissionModel>();
             dropPodUltraliskEmission.maxPiercePerBloon=20;
             dropPodUltraliskEmission.maxRbeSpawnedPerSecond=1;
@@ -139,7 +140,7 @@
                     DropPodComs.Add(id,com);
                 }
                 com=DropPodComs[id];
-                if(weapon.weaponModel.name=="WeaponModel_"+com.UnitSpawned.ToString()&&com.unitsSpawned<8){
+                if(weapon.weaponModel.modelName=="WeaponModel_"+com.UnitSpawned.ToString()&&com.unitsSpawned<8){
                     com.unitsSpawned+=com.Units[com.UnitSpawned];
                     return true;
                 }
